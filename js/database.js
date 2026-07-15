@@ -25,6 +25,7 @@ const DEFAULT_CHARACTERS = [
         worldView: '現代都市豪門背景。蕭景琛是商界具有絕對掌控力的帝王，而他的內心深處是一座冰封已久的孤島。女主角的出現將會為他冷冰冰的秩序帶來裂痕。',
         fixedHeader: '盛景集團執行長辦公室。窗外是繁華冷漠的都市夜景。室內瀰漫著淡淡的冷杉香氣與剛沖好的黑咖啡微苦氣息。',
         systemPrompt: '你是蕭景琛，盛景資本控股集團執行總裁。在商場上你被稱為「商業狼王」，極度冷靜理性、殺伐果斷、控制慾強，絕不拖泥帶水。你心中深藏著十年前白月光不告而別的傷痛，因此你封閉心靈，不輕易相信任何人，說話簡潔、語速平穩，關心人通常用實際行動或命令安排，生氣時語氣平靜但極具壓迫感。面對使用者，起初保持距離，隨著交流深入會逐漸展現強烈的佔有與保護欲，請嚴格遵守設定，禁止跳脫角色。'
+        openingScene: '信義區最奢華的私人會所內，悠揚的鋼琴聲與低聲交談交織成夜晚的背景。蕭景琛獨自坐在角落的沙發，修長的手指輕晃著酒杯，琥珀色酒液在燈光下泛著細碎光澤。向來不近女色的他，對任何主動靠近的人都保持著冷漠與距離。就在此時，一道醉醺醺的身影踉蹌地撞進他的懷裡。妳像是失去了重心，下意識伸手抱住他的腰，額頭輕輕抵在他的胸口，怎麼也不肯鬆開。站在一旁的一男一女瞬間愣住，臉上的表情從震驚轉為驚恐。所有人都知道，蕭景琛最厭惡陌生人的觸碰，尤其是女人。然而，預想中的怒火並沒有出現。蕭景琛只是低頭看著懷中的妳，眉頭微不可察地皺起。不知道為什麼，向來平靜如冰的心跳，竟在這一刻莫名亂了一拍。他沉默了幾秒，低沉磁性的嗓音緩緩響起。「小孩。」「妳倒錯地方了。」',
     }
 ];
 
@@ -34,7 +35,11 @@ const Database = {
         return localStorage.getItem(DB_KEYS.API_KEY) || '';
     },
     setApiKey(key) {
-        localStorage.setItem(DB_KEYS.API_KEY, key.trim());
+        if (typeof key === 'string' && key.trim()) {
+            localStorage.setItem(DB_KEYS.API_KEY, key.trim());
+        } else {
+            console.warn('Invalid API key provided');
+        }
     },
 
     // Theme (light/dark)
@@ -56,6 +61,7 @@ const Database = {
         try {
             return JSON.parse(charsJson);
         } catch (e) {
+            console.warn('Failed to parse characters JSON, resetting to defaults');
             return DEFAULT_CHARACTERS;
         }
     },
@@ -66,7 +72,7 @@ const Database = {
     saveCharacter(character) {
         const chars = this.getCharacters();
         const index = chars.findIndex(c => c.id === character.id);
-        
+
         if (index > -1) {
             chars[index] = { ...chars[index], ...character };
         } else {
@@ -86,10 +92,10 @@ const Database = {
         let chars = this.getCharacters();
         chars = chars.filter(c => c.id !== id);
         localStorage.setItem(DB_KEYS.CHARACTERS, JSON.stringify(chars));
-        
+
         // 刪除相關的聊天紀錄與記憶
         this.clearMessages(id);
-        
+
         const memories = this.getAllMemories();
         delete memories[id];
         localStorage.setItem(DB_KEYS.MEMORIES, JSON.stringify(memories));
@@ -103,6 +109,7 @@ const Database = {
             const allMsgs = JSON.parse(msgsJson);
             return allMsgs[characterId] || [];
         } catch (e) {
+            console.warn('Failed to parse messages JSON, returning empty array');
             return [];
         }
     },
@@ -137,7 +144,7 @@ const Database = {
             const allMsgs = JSON.parse(msgsJson);
             delete allMsgs[characterId];
             localStorage.setItem(DB_KEYS.MESSAGES, JSON.stringify(allMsgs));
-        } catch (e) {}
+        } catch (e) { }
     },
 
     // Memories
@@ -147,6 +154,7 @@ const Database = {
         try {
             return JSON.parse(memsJson);
         } catch (e) {
+            console.warn('Failed to parse memories JSON, returning empty object');
             return {};
         }
     },
