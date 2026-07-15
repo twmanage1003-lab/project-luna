@@ -1,0 +1,10 @@
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Backup or temp files
+*.tmp
+*.bak
+*.log

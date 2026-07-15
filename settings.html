@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Luna - 設定</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Luna">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- AppBar -->
+        <header class="app-bar">
+            <div class="left-group">
+                <button class="btn-icon" id="btn-back" title="返回">
+                    <!-- SVG 返回箭頭 -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <h1 class="title">系統設定</h1>
+            </div>
+        </header>
+
+        <!-- 設定內容區 -->
+        <main class="form-content">
+            <div class="settings-list">
+                <!-- OpenAI API Key -->
+                <div class="form-group">
+                    <label for="api-key-input">OpenAI API Key</label>
+                    <div style="position: relative; display: flex; align-items: center; gap: 8px;">
+                        <input type="password" id="api-key-input" class="form-control" style="flex: 1; padding-right: 40px;" placeholder="sk-...">
+                        <button class="btn-icon" id="btn-toggle-api-key" style="position: absolute; right: 8px; width: 32px; height: 32px; border: none; background: transparent;" title="切換顯示/隱藏">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <p style="font-size: 11px; margin-top: 4px;">本系統之 API Key 將儲存於您本地瀏覽器的 LocalStorage 中，所有請求直接發送至 OpenAI，確保隱私安全。</p>
+                </div>
+
+                <!-- 極簡暗黑模式 -->
+                <div class="settings-item">
+                    <div class="settings-info">
+                        <div class="title">極簡純黑模式</div>
+                        <div class="desc">切換為更深邃的純黑色背景，適合 OLED 螢幕。</div>
+                    </div>
+                    <label class="action-mode-toggle" id="theme-toggle">
+                        <input type="checkbox" id="theme-checkbox">
+                        <div class="toggle-switch"></div>
+                    </label>
+                </div>
+
+                <!-- 關於我們 -->
+                <div class="settings-item" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                    <div class="title">關於 Project Luna</div>
+                    <p style="font-size: 12px; line-height: 1.6;">
+                        Project Luna 是一個專為沉浸式 AI 角色扮演設計的聊天系統。它採用先進的 AI 引擎（Character, Story, Memory, Prompt, AI Engine），具備長期記憶提取、固定劇情與行動模式等豐富特色，為您提供無與倫比的角色互動體驗。
+                    </p>
+                    <p style="font-size: 11px; color: var(--text-muted); margin-top: 8px;">版本：Version 1.0.0 (V1 Build)</p>
+                </div>
+            </div>
+
+            <!-- 儲存按鈕 -->
+            <button class="btn btn-primary" id="btn-save-settings" style="margin-top: auto; width: 100%;">
+                儲存設定
+            </button>
+        </main>
+    </div>
+
+    <!-- 載入專案資料與邏輯 -->
+    <script src="js/database.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/pwa-register.js"></script>
+</body>
+</html>

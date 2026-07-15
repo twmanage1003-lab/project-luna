@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Luna - 角色設定</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Luna">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- AppBar -->
+        <header class="app-bar">
+            <div class="left-group">
+                <button class="btn-icon" id="btn-back" title="返回">
+                    <!-- SVG 返回箭頭 -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <h1 class="title" id="page-title">建立角色</h1>
+            </div>
+        </header>
+
+        <!-- 表單內容區 -->
+        <main class="form-content">
+            <!-- 基本資料 -->
+            <section style="display: flex; flex-direction: column; gap: 12px;">
+                <h2 style="font-size: 15px; border-left: 3px solid var(--primary); padding-left: 8px;">基本資料</h2>
+                <div class="form-group">
+                    <label for="char-name">角色姓名 *</label>
+                    <input type="text" id="char-name" class="form-control" placeholder="請輸入姓名" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="form-group">
+                        <label for="char-age">年齡</label>
+                        <input type="text" id="char-age" class="form-control" placeholder="例如：28">
+                    </div>
+                    <div class="form-group">
+                        <label for="char-gender">性別</label>
+                        <input type="text" id="char-gender" class="form-control" placeholder="例如：男">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="char-occupation">身分與職業</label>
+                    <input type="text" id="char-occupation" class="form-control" placeholder="例如：盛景資本總裁">
+                </div>
+            </section>
+
+            <!-- 核心設定 -->
+            <section style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+                <h2 style="font-size: 15px; border-left: 3px solid var(--primary); padding-left: 8px;">性格與扮演設定</h2>
+                
+                <div class="form-group">
+                    <label for="char-personality">性格特質</label>
+                    <textarea id="char-personality" class="form-control" placeholder="冷靜沉穩、佔有慾強..." rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="char-speech">說話風格</label>
+                    <textarea id="char-speech" class="form-control" placeholder="語速平穩，字句簡潔。關心別人時以命令代替甜言蜜語..." rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="char-background">背景故事</label>
+                    <textarea id="char-background" class="form-control" placeholder="出身頂級豪門，十年前因白月光的不告而別封閉心靈..." rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="char-worldview">世界觀設定</label>
+                    <textarea id="char-worldview" class="form-control" placeholder="現代都市背景，豪門商戰，虐戀情深..." rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="char-fixedheader">固定劇情 Header (初始場景)</label>
+                    <textarea id="char-fixedheader" class="form-control" placeholder="地點：總裁辦公室。窗外是繁華冷漠的都市夜景..." rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="char-prompt">System Prompt 扮演引導</label>
+                    <textarea id="char-prompt" class="form-control" placeholder="你是蕭景琛，盛景資本集團少東家。說話極度理性，面對使用者..." rows="3"></textarea>
+                </div>
+            </section>
+
+            <!-- 儲存按鈕 -->
+            <button class="btn btn-primary" id="btn-save-character" style="margin-top: 10px; width: 100%;">
+                儲存設定
+            </button>
+        </main>
+    </div>
+
+    <!-- 載入專案資料與邏輯 -->
+    <script src="js/database.js"></script>
+    <script src="js/backend.js"></script>
+    <script src="js/character.js"></script>
+    <script src="js/pwa-register.js"></script>
+</body>
+</html>

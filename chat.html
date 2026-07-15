@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Luna - 聊天室</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Luna">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- AppBar -->
+        <header class="app-bar">
+            <div class="left-group">
+                <button class="btn-icon" id="btn-back" title="返回首頁">
+                    <!-- SVG 返回箭頭 -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <div id="char-avatar-container">
+                        <!-- 動態插入頭像 -->
+                    </div>
+                    <div style="display: flex; flex-direction: column;">
+                        <span class="title" id="chat-char-name">讀取中...</span>
+                        <span class="subtitle" id="chat-char-title">讀取中...</span>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-icon" id="btn-clear-chat" title="清除聊天紀錄" style="border-color: rgba(239, 68, 68, 0.15); color: var(--danger);">
+                <!-- SVG 垃圾桶 -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                </svg>
+            </button>
+        </header>
+
+        <!-- 聊天室內容 -->
+        <main class="chat-container">
+            <!-- 固定劇情 Header -->
+            <div class="fixed-story-header" id="fixed-story-panel">
+                <div class="fixed-story-toggle" id="btn-toggle-fixed-story">
+                    <span>固定劇情與世界觀設定</span>
+                    <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="fixed-story-content" id="fixed-story-text">
+                    <!-- 動態載入世界觀與固定劇情 -->
+                </div>
+            </div>
+
+            <!-- 聊天訊息區 -->
+            <div class="chat-messages" id="messages-box">
+                <!-- 訊息流 -->
+            </div>
+
+            <!-- 載入中/思考中的打字指示器 -->
+            <div id="ai-typing-indicator" style="display: none; padding: 12px 20px; align-self: flex-start; margin-left: 16px;">
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+
+            <!-- 輸入控制區 -->
+            <div class="chat-input-bar" id="input-bar">
+                <div class="input-actions">
+                    <!-- 行動模式切換開關 -->
+                    <div class="action-mode-toggle" id="btn-toggle-action-mode" title="開啟後輸入的文字將自動加上行動格式 (*文字*)">
+                        <span class="label">行動模式 (Action)</span>
+                        <div class="toggle-switch"></div>
+                    </div>
+                </div>
+                <div class="input-row">
+                    <textarea class="chat-input" id="message-input" placeholder="說點什麼..." rows="1"></textarea>
+                    <button class="btn btn-primary btn-icon" id="btn-send-message" style="border-radius: 12px; width: 44px; height: 44px; flex-shrink: 0;" title="發送訊息">
+                        <!-- SVG 發送紙飛機 -->
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 清除紀錄確認 Modal -->
+    <div class="modal-overlay" id="clear-confirm-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>清除聊天紀錄</h2>
+            </div>
+            <div class="modal-body">
+                確定要清除與該角色的所有聊天紀錄嗎？這不會刪除角色設定，但歷史對話將被完全抹除。
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="clear-modal-btn-cancel">取消</button>
+                <button class="btn btn-primary" id="clear-modal-btn-confirm" style="background: var(--danger); box-shadow: 0 4px 14px 0 rgba(239, 68, 68, 0.3);">確定清除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 載入專案資料與邏輯 -->
+    <script src="js/database.js"></script>
+    <script src="js/engines.js"></script>
+    <script src="js/backend.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/pwa-register.js"></script>
+</body>
+</html>

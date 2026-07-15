@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Luna - 首頁</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Luna">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- AppBar -->
+        <header class="app-bar">
+            <div class="left-group">
+                <h1 class="title" style="background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Project Luna</h1>
+            </div>
+            <button class="btn-icon" id="btn-settings" title="系統設定">
+                <!-- SVG 設定齒輪 -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <!-- 首頁主要內容區 -->
+        <main class="home-content">
+            <!-- 最近聊天區塊 -->
+            <section id="section-recent-chats" style="display: none;">
+                <div class="section-header">
+                    <h2>最近聊天</h2>
+                </div>
+                <div class="recent-chat-container" id="recent-chats-list">
+                    <!-- 動態生成最近聊天角色卡片 -->
+                </div>
+            </section>
+
+            <!-- 我的角色區塊 -->
+            <section>
+                <div class="section-header">
+                    <h2>我的角色</h2>
+                    <button class="btn btn-primary" id="btn-create-character" style="padding: 6px 12px; font-size: 12px; border-radius: var(--radius-sm);">
+                        + 建立角色
+                    </button>
+                </div>
+                <div class="character-list" id="characters-list">
+                    <!-- 動態生成角色卡片 -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 二次確認 Modal -->
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>刪除角色確認</h2>
+            </div>
+            <div class="modal-body">
+                確定要刪除此角色嗎？此操作將永久清除與該角色的所有聊天紀錄與記憶庫，且無法復原。
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-btn-cancel">取消</button>
+                <button class="btn btn-primary" id="modal-btn-confirm" style="background: var(--danger); box-shadow: 0 4px 14px 0 rgba(239, 68, 68, 0.3);">確定刪除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 載入專案資料與邏輯 -->
+    <script src="js/database.js"></script>
+    <script src="js/backend.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/pwa-register.js"></script>
+</body>
+</html>
